@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Digital — Santa Maria DF</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #0F6E56;
+    --verde-claro: #E1F5EE;
+    --verde-mid: #1D9E75;
+    --texto: #1a1a1a;
+    --texto-suave: #555;
+    --borda: #d4e8e0;
+    --bg: #f7faf9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--texto); line-height: 1.7; }
+
+  header {
+    background: var(--verde);
+    color: white;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+  }
+  header .label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  header p {
+    font-size: 1rem;
+    opacity: 0.85;
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+  }
+  .badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 12px;
+  }
+
+  nav {
+    background: white;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav a {
+    display: block;
+    padding: 1rem 1.5rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--verde); border-bottom-color: var(--verde); }
+
+  main { max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+  .intro-box {
+    background: var(--verde-claro);
+    border-left: 4px solid var(--verde-mid);
+    border-radius: 0 12px 12px 0;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 3rem;
+    font-size: 0.95rem;
+    color: #0F4A3A;
+  }
+
+  section { margin-bottom: 3.5rem; scroll-margin-top: 70px; }
+  section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--verde);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .num {
+    width: 32px; height: 32px;
+    background: var(--verde);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+  section .desc {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    padding-left: 44px;
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(15,110,86,0.1); transform: translateY(-2px); }
+  .card-icon {
+    width: 40px; height: 40px;
+    background: var(--verde-claro);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .card h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 6px; }
+  .card p { font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 12px; }
+  .card a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--verde);
+    text-decoration: none;
+    border-bottom: 1px solid var(--verde-claro);
+    transition: border-color 0.2s;
+  }
+  .card a:hover { border-color: var(--verde); }
+
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 26px; height: 26px;
+    background: var(--verde-mid);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 3px; }
+  .step p { font-size: 0.83rem; color: var(--texto-suave); }
+
+  .alert {
+    background: #FFF8E7;
+    border: 1px solid #F5D98A;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.88rem;
+    color: #7A5700;
+    margin-top: 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .tip {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .tip .tip-icon { font-size: 22px; margin-bottom: 8px; }
+  .tip h4 { font-size: 0.88rem; font-weight: 500; margin-bottom: 4px; }
+  .tip p { font-size: 0.82rem; color: var(--texto-suave); }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-top: 1px solid var(--borda);
+    font-size: 0.83rem;
+    color: var(--texto-suave);
+    background: white;
+  }
+  footer strong { color: var(--verde); }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="label">Projeto de Extensão — Faculdade Estácio · 2026</p>
+  <h1>Guia Digital para<br>Cidadãos de Santa Maria</h1>
+  <p>Material de apoio produzido para capacitar moradores da região no uso de ferramentas digitais do cotidiano.</p>
+  <div class="badges">
+    <span class="badge">Santa Maria — DF</span>
+    <span class="badge">Sistemas de Informação e Sociedade</span>
+    <span class="badge">Letramento Digital</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#servicos">Serviços Públicos</a>
+  <a href="#seguranca">Segurança Digital</a>
+  <a href="#emprego">Emprego Online</a>
+  <a href="#dicas">Dicas Gerais</a>
+</nav>
+
+<main>
+  <div class="intro-box">
+    Este guia foi criado para ajudar moradores de Santa Maria - DF a usarem a internet com mais confiança e segurança. O conteúdo é simples, prático e pode ser acessado pelo celular.
+  </div>
+
+  <section id="servicos">
+    <h2><span class="num">1</span> Serviços Públicos Online</h2>
+    <p class="desc">Você pode resolver muitas coisas pelo celular, sem precisar enfrentar filas. Veja os principais serviços disponíveis.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>Portal Gov.br</h3>
+        <p>Acesse serviços do governo federal: emissão de documentos, consultas e cadastros em um só lugar.</p>
+        <a href="https://www.gov.br" target="_blank">Acessar Gov.br →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">👴</div>
+        <h3>Meu INSS</h3>
+        <p>Consulte benefícios, agende perícias e solicite aposentadoria sem sair de casa.</p>
+        <a href="https://meu.inss.gov.br" target="_blank">Acessar Meu INSS →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏥</div>
+        <h3>Agendamento de Saúde</h3>
+        <p>Agende consultas e exames pelo aplicativo ConecteSUS ou pelo site da Secretaria de Saúde do DF.</p>
+        <a href="https://conectesus.saude.gov.br" target="_blank">Acessar ConecteSUS →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h3>Carteira de Trabalho Digital</h3>
+        <p>Veja seu histórico profissional, contratos de trabalho e Seguro-Desemprego pelo aplicativo CTPS Digital.</p>
+        <a href="https://www.gov.br/pt-br/temas/carteira-de-trabalho-digital" target="_blank">Saiba mais →</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+      <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 1rem; padding-left: 0; color: var(--texto);">Como criar sua conta no Gov.br — passo a passo</h3>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div><h4>Acesse gov.br no celular ou computador</h4><p>Digite gov.br no navegador ou baixe o aplicativo Gov.br na loja do seu celular.</p></div></div>
+        <div class="step"><span class="step-num">2</span><div><h4>Clique em "Crie sua conta"</h4><p>Você vai precisar do seu CPF. Tenha-o em mãos antes de começar.</p></div></div>
+        <div class="step"><span class="step-num">3</span><div><h4>Informe seus dados pessoais</h4><p>Nome completo, data de nascimento, e-mail e número de celular.</p></div></div>
+        <div class="step"><span class="step-num">4</span><div><h4>Confirme sua identidade</h4><p>Você receberá um código por SMS ou e-mail. Digite o código para confirmar.</p></div></div>
+        <div class="step"><span class="step-num">5</span><div><h4>Pronto! Sua conta está criada</h4><p>Agora você pode acessar centenas de serviços públicos com um só login.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="seguranca">
+    <h2><span class="num">2</span> Segurança Digital</h2>
+    <p class="desc">Proteger seus dados pessoais na internet é um direito seu. Veja como se manter seguro online.</p>
+    <div class="tip-grid">
+      <div class="tip">
+        <div class="tip-icon">🔐</div>
+        <h4>Use senhas fortes</h4>
+        <p>Combine letras maiúsculas, minúsculas, números e símbolos. Evite datas de aniversário ou sequências simples como "123456".</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">📱</div>
+        <h4>Ative a verificação em duas etapas</h4>
+        <p>No WhatsApp, Instagram e e-mail, ative essa função para proteger sua conta mesmo que alguém descubra sua senha.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🚫</div>
+        <h4>Desconfie de links suspeitos</h4>
+        <p>Não clique em links recebidos por WhatsApp ou SMS prometendo prêmios, descontos ou benefícios urgentes.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔒</div>
+        <h4>Nunca compartilhe seus dados</h4>
+        <p>Nenhum banco, empresa ou órgão do governo pede senha, número de cartão ou código de verificação por telefone ou mensagem.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">📶</div>
+        <h4>Cuidado com Wi-Fi público</h4>
+        <p>Evite acessar internet banking ou serviços com senha em redes Wi-Fi de shopping, praça ou ônibus.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🛡️</div>
+        <h4>Seus dados são seus direitos</h4>
+        <p>A Lei Geral de Proteção de Dados (LGPD) garante que você pode saber quais dados uma empresa tem sobre você e pedir a exclusão.</p>
+      </div>
+    </div>
+    <div class="alert">
+      <span class="alert-icon">⚠️</span>
+      <span><strong>Golpe comum:</strong> mensagens dizendo "sua conta foi bloqueada" ou "você ganhou um prêmio" são quase sempre golpes. Em caso de dúvida, ligue diretamente para o banco ou empresa pelo número oficial.</span>
+    </div>
+  </section>
+
+  <section id="emprego">
+    <h2><span class="num">3</span> Emprego Online</h2>
+    <p class="desc">A internet tem várias plataformas gratuitas para quem está procurando emprego. Veja como começar.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <h3>Emprega Brasil</h3>
+        <p>Plataforma do governo federal para buscar vagas de emprego, cursos gratuitos e qualificação profissional.</p>
+        <a href="https://empregabrasil.mte.gov.br" target="_blank">Acessar →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3>SINE Digital</h3>
+        <p>Sistema Nacional de Emprego: cadastre seu currículo e receba indicações de vagas próximas a você.</p>
+        <a href="https://www.gov.br/trabalho-e-emprego/pt-br/servicos/sine" target="_blank">Acessar →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>LinkedIn</h3>
+        <p>Rede profissional gratuita para criar seu perfil, conectar-se com empresas e candidatar-se a vagas.</p>
+        <a href="https://www.linkedin.com" target="_blank">Criar perfil →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h3>Cursos Gratuitos</h3>
+        <p>O Senai, Senac e a plataforma Coursera oferecem cursos gratuitos online para qualificação profissional.</p>
+        <a href="https://www.cursosenai.com.br" target="_blank">Ver cursos →</a>
+      </div>
+    </div>
+    <div style="margin-top: 1.5rem;">
+      <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 1rem; color: var(--texto);">Como montar um bom currículo digital — passo a passo</h3>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div><h4>Reúna suas informações</h4><p>Nome, telefone, e-mail, endereço (bairro/cidade), escolaridade e experiências anteriores de trabalho.</p></div></div>
+        <div class="step"><span class="step-num">2</span><div><h4>Use o Canva ou Word para montar o currículo</h4><p>O Canva (canva.com) tem modelos gratuitos prontos. Basta preencher com seus dados.</p></div></div>
+        <div class="step"><span class="step-num">3</span><div><h4>Salve em PDF</h4><p>Sempre salve o currículo em formato PDF antes de enviar — ele fica com a mesma aparência em qualquer celular ou computador.</p></div></div>
+        <div class="step"><span class="step-num">4</span><div><h4>Cadastre-se nas plataformas</h4><p>Crie sua conta no Emprega Brasil e no SINE com o e-mail e CPF. Faça o upload do currículo.</p></div></div>
+        <div class="step"><span class="step-num">5</span><div><h4>Fique atento às mensagens</h4><p>As plataformas enviam oportunidades por e-mail. Verifique sua caixa de entrada regularmente.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dicas">
+    <h2><span class="num">4</span> Dicas Gerais para o Dia a Dia Digital</h2>
+    <p class="desc">Pequenos hábitos fazem grande diferença no uso seguro e eficiente da tecnologia.</p>
+    <div class="tip-grid">
+      <div class="tip">
+        <div class="tip-icon">💾</div>
+        <h4>Faça backup das suas fotos</h4>
+        <p>Ative o backup automático no Google Fotos para não perder suas memórias se o celular quebrar ou for perdido.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔋</div>
+        <h4>Economize bateria e dados</h4>
+        <p>Desative o Wi-Fi e Bluetooth quando não estiver usando. Use modo escuro e reduza o brilho da tela.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">📧</div>
+        <h4>Use um e-mail confiável</h4>
+        <p>Crie uma conta no Gmail ou Outlook. Um e-mail é necessário para acessar a maioria dos serviços digitais.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🆘</div>
+        <h4>Onde pedir ajuda</h4>
+        <p>O CRAS (Centro de Referência de Assistência Social) de Santa Maria oferece apoio para acesso a serviços digitais.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Material produzido como parte do <strong>Projeto de Extensão em Sistemas de Informação e Sociedade</strong></p>
+  <p style="margin-top:6px">Faculdade Estácio &nbsp;·&nbsp; Santa Maria - DF &nbsp;·&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>
